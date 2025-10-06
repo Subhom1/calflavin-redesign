@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cal Flavin's - Modern Hardware Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #702181;
+        }
+        .material-icons {
+            font-family: 'Material Icons';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "var(--primary-color)",
+                        "background-light": "#F0F2F5",
+                        "background-dark": "#121212",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1E1E1E",
+                        "text-light": "#212121",
+                        "text-dark": "#E0E0E0",
+                        "subtle-light": "#757575",
+                        "subtle-dark": "#A0A0A0"
+                    },
+                    fontFamily: {
+                        display: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                        lg: "1rem",
+                        xl: "1.5rem"
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="fixed inset-y-0 left-0 w-64 bg-card-light dark:bg-card-dark shadow-xl transform -translate-x-full transition-transform duration-300 z-50 overflow-y-auto" id="sidebar">
+<div class="p-6 flex items-center justify-between border-b border-gray-200 dark:border-gray-700">
+<a class="flex items-center space-x-3 group" href="#">
+<div class="p-2 bg-primary rounded-full group-hover:bg-opacity-90 transition-colors duration-300">
+<span class="material-icons text-white text-3xl">hardware</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold tracking-tight text-text-light dark:text-text-dark">Cal Flavin's</span>
+<span class="text-xs font-medium text-subtle-light dark:text-subtle-dark -mt-1">EXPERT TOPLINE</span>
+</div>
+</a>
+<button class="text-subtle-light dark:text-subtle-dark hover:text-primary dark:hover:text-primary transition" id="close-sidebar">
+<span class="material-icons">close</span>
+</button>
+</div>
+<nav class="p-6">
+<ul class="space-y-4">
+<li><a class="block font-medium text-text-light dark:text-text-dark hover:text-primary transition p-2 rounded-md" href="#">HOME</a></li>
+<li><a class="block font-medium text-text-light dark:text-text-dark hover:text-primary transition p-2 rounded-md" href="#">GARDEN</a></li>
+<li><a class="block font-medium text-text-light dark:text-text-dark hover:text-primary transition p-2 rounded-md" href="#">DIY &amp; BUILD</a></li>
+<li><a class="block font-medium text-text-light dark:text-text-dark hover:text-primary transition p-2 rounded-md" href="#">HOW TO'S &amp; PROJECT IDEAS</a></li>
+<li><a class="block font-medium text-text-light dark:text-text-dark hover:text-primary transition p-2 rounded-md" href="#">ABOUT US</a></li>
+<li><a class="block font-medium text-text-light dark:text-text-dark hover:text-primary transition p-2 rounded-md" href="#">CONTACT</a></li>
+<li class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
+<a class="flex items-center space-x-2 text-subtle-light dark:text-subtle-dark hover:text-primary transition p-2 rounded-md" href="#">
+<span class="material-icons">favorite_border</span>
+<span>Wishlist</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-2 text-subtle-light dark:text-subtle-dark hover:text-primary transition p-2 rounded-md" href="#">
+<span class="material-icons">shopping_bag</span>
+<span>Cart</span>
+</a>
+</li>
+<li>
+<a class="flex items-center space-x-2 text-subtle-light dark:text-subtle-dark hover:text-primary transition p-2 rounded-md" href="#">
+<span class="material-icons">person_outline</span>
+<span>Login / Register</span>
+</a>
+</li>
+<li class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4">
+<div class="flex items-center space-x-2 text-primary p-2 rounded-md">
+<span class="material-icons">phone</span>
+<div class="text-sm">
+<p class="font-semibold">HOTLINE: 024 92026</p>
+</div>
+</div>
+</li>
+</ul>
+</nav>
+</div>
+<div class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" id="sidebar-overlay"></div>
+<header class="bg-card-light dark:bg-card-dark shadow-md sticky top-0 z-30">
+<div class="border-b border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-end items-center h-10 text-xs text-subtle-light dark:text-subtle-dark">
+<p>CLICK &amp; COLLECT, DELIVERIES &amp; INSTALLATION</p>
+</div>
+</div>
+</div>
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between py-6">
+<button class="block lg:hidden text-subtle-light dark:text-subtle-dark hover:text-primary dark:hover:text-primary transition mr-4" id="open-sidebar">
+<span class="material-icons text-3xl">menu</span>
+</button>
+<a class="flex items-center space-x-3 group" href="#">
+<div class="p-2 bg-primary rounded-full group-hover:bg-opacity-90 transition-colors duration-300">
+<span class="material-icons text-4xl text-white">hardware</span>
+</div>
+<div class="flex flex-col">
+<span class="text-2xl font-bold tracking-tight text-text-light dark:text-text-dark">Cal Flavin's</span>
+<span class="text-xs font-medium text-subtle-light dark:text-subtle-dark -mt-1">EXPERT TOPLINE</span>
+</div>
+</a>
+<div class="flex-1 max-w-2xl mx-8">
+<div class="relative">
+<input class="w-full pl-5 pr-14 py-3 rounded-xl bg-background-light dark:bg-background-dark border border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-primary focus:border-transparent transition text-base" placeholder="I'm shopping for..." type="search"/>
+<button class="absolute inset-y-0 right-0 flex items-center justify-center w-14 bg-primary text-white rounded-r-xl hover:bg-opacity-90 transition">
+<span class="material-icons">search</span>
+</button>
+</div>
+</div>
+<div class="hidden lg:flex items-center space-x-6">
+<a class="text-subtle-light dark:text-subtle-dark hover:text-primary dark:hover:text-primary transition flex items-center space-x-1" href="#">
+<span class="material-icons">favorite_border</span>
+<span class="text-sm">Wishlist</span>
+</a>
+<a class="relative text-subtle-light dark:text-subtle-dark hover:text-primary dark:hover:text-primary transition flex items-center space-x-1" href="#">
+<span class="material-icons">shopping_bag</span>
+<span class="absolute -top-2 -right-2 bg-primary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+<span class="text-sm">Cart</span>
+</a>
+<a class="flex items-center space-x-2 text-subtle-light dark:text-subtle-dark hover:text-primary dark:hover:text-primary transition" href="#">
+<span class="material-icons">person_outline</span>
+<div class="text-sm">
+<p class="font-medium">Login / Register</p>
+</div>
+</a>
+</div>
+</div>
+</div>
+</header>
+<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+<a class="relative rounded-xl overflow-hidden group shadow-lg aspect-w-16 aspect-h-9 sm:aspect-h-7 lg:aspect-h-16 h-128" href="#">
+<img alt="Woman and husky dog warming by an electric heater" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoE3vuG26P_zfXxwt-F3xl39eXuhWgUKdQS2JfW_vfwb5oFD78cTMNPdVKAAqV1KFGMsVUoI-0ZyshbHc3CpqpkQoZSC1n4iA5kDu_FTPKsa16csE4imX_0lS7GOZMDycnzQ2dts5HZfWmNoPpS4MeCU36AVqozapFume2Q8UzPuNP-vuHPsn89PkdT4vaS6SHvTJctFFT8sExPx8Z-NLrY59WYE1UOUpHCyJyg8VaJwnXvdK6RreFH06n6H_uvPcrFMcIencDPj5M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+<h2 class="text-white text-3xl font-bold">ELECTRICAL HEATING</h2>
+</div>
+</a>
+<a class="relative rounded-xl overflow-hidden group shadow-lg aspect-w-16 aspect-h-9 sm:aspect-h-7 lg:aspect-h-16 h-128" href="#">
+<img alt="Decorated Christmas tree next to a fireplace" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC41XqAhrIpdB2go4D8TAggKotJeUdnKrZY1x3riAOMt3H1kPA3JdX-p96K1wl1-C8A-5wWc5zjm_xwIu-7qNkzXw2KGXpcTw0cZalCG3Vx4mxxi0lPubSeL7sikJjWMyXCNvBBClJAw5eocvhXPNnFWnn5d10hnQRqxUC2tI-yIJ8HHwsKQOyDDrqNOsyiKGJbOuS_P-y8DzU3QnnHW8KCSIKWJ1mPhdBF-bCg_3lYHL6G0emleI-pb1D4QYUHh2Z84QZj0boZo06P"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+<h2 class="text-white text-3xl font-bold">CHRISTMAS</h2>
+</div>
+</a>
+<a class="relative rounded-xl overflow-hidden group shadow-lg aspect-w-16 aspect-h-9 sm:aspect-h-7 lg:aspect-h-16 h-128" href="#">
+<img alt="Woman warming her hands with a mug in front of a wood-burning stove" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq26uzLMI9Y9Uz4ncAbc2WKEPTy03Bh8qzk0PRF13EKjQIYYeIHc2MZAQEkUlqnDa6mx3zshM7UzbYV7vuUGiWAgzz46VcB5AMOCf3DiKwvCyhSEtNp7AZfZ2uC3lI9pC7zJ8Qv_tTjsUo8r1wbrNh70euW2SKdf5lP30IZS-FsUUZKQ7ON1kWNH-dqul5eE9SLmYlbRYdtr38L1NfqhO85cyBFHbByEhKmTNbnz4FHK8o_8pBknWGMNisKRuOXpcflaiN7fieBm40"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+<h2 class="text-white text-3xl font-bold">FUEL</h2>
+</div>
+</a>
+</section>
+<section class="mt-20">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold tracking-tight text-text-light dark:text-text-dark">Shop By Category</h2>
+<p class="mt-4 text-lg text-subtle-light dark:text-subtle-dark">Find everything you need for your next project.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+<a class="group relative rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1" href="#">
+<img alt="Living room with sofa and armchair" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDT8FvflLe2h-YjgS9KWluLsm8DoOdB7tWnfpKrTcEhJBsEEaRiyr7I4rzPAluRtXh9HHYRyLCtnV9IpvxIBEXmcwxbBJCd4dYCk57LECG9G5G_korOhzzCH28hSsqkWGZUMC48EmR7rVRvFmlGSNRq2ASWYWj6sR6Dem1W7WuwfS0X1tE3quYzmj-sO6q2TjeDrgjPVy_oED24hRpTuryZF6DIncEgR4uYN8j8BRkXEkDSZF1RupOlnMp07WGM59MAA8mYejHtaLC"/>
+<div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+<h3 class="text-white text-xl font-bold">Home</h3>
+</div>
+</a>
+<a class="group relative rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1" href="#">
+<img alt="Lush green garden with flowers" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs1PWRVQ7OAk71QIx6lKDSDsUqn28OhGKUy9JVqOoLTvONhHcZ058i5Ztz1BHieDmupT8yrjmq34zB_lLDbXJYmWqsxwHCvezKBhYn-LA0_EMZ09nVnpwKAFd-gNGUk2N2xtObr6kqGLDPQB-HWlK17I75FPC5nyYv0wUctV5SY9TfE5soJFyreU1yOvu1Lu6rn_wtxLETgEJBkRgtnz9Tv6uj52V8IzxDR9j8wLguyw5tlUE_BH91A5aotcKaVj7PyzX5S-sS6EBN"/>
+<div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+<h3 class="text-white text-xl font-bold">Garden</h3>
+</div>
+</a>
+<a class="group relative rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1" href="#">
+<img alt="Person hammering a nail into wood" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHGHi4jRzkMSiYbuPqpXk0iaQZ1Cb9B3jwoJBhZZzEBWexAUwZURxpOeekuTIYuJZhVN2eeMOVI4unhcQGOElRw3HeR9POI6ujDOSka4vClYwP80PWFQR7CltwU_Rq36-giSVD0Tv4gdXjYk9r64ThdnX3OjvkhfQ8cvPKKUEjapkXauC6xOk66YrRP0csmQ9Q2uHQs0Y_cCHedU63rmnj9_NR8vVQAVp2dJQJtpue9Sh00lKlYgocOA0bgFUl2Q22wRfSMY41br2i"/>
+<div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+<h3 class="text-white text-xl font-bold">DIY &amp; Build</h3>
+</div>
+</a>
+<a class="group relative rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1" href="#">
+<img alt="Paint brushes and color swatches" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxqGjRNooI3BpCfytnpiL26SskFXefvpkJ9NY57U9QXYXDHmqxftt_uucbRnHFNWzLrGOaaPlLawSV6mHMLkjPw4DO9G-BsU6PtdUieQgXHQkztre4KOBh3d_8AjbU0tKE6i8UXolU6qHVX3TxRP_8-9o20SEkG5lr9UptMQHpX67xYxvDoSVUN_9mNrBipD42dIjBGzCB23ezSm2Q3kZ5CdXtQaqJGOTQDKHEqYGDqj_BP8HQwdWI5610cnwR6CitD_qjTOIu05N1"/>
+<div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+<h3 class="text-white text-xl font-bold">Paint</h3>
+</div>
+</a>
+<a class="group relative rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1" href="#">
+<img alt="Various hand tools on a workbench" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmgC4nGmdK_dpExVSZ4ChIOabyurVla62rmR9GI-mDH9QDOyQQbvfzN8g9BfDg-FXmOJnX_Z1cNBzKOEKXyRp8z86miorMmQAWQN2hfFYWhVNwpOm1uhfdtRdMxFh8DG3940xg8C8_p4VlLRsZFz9i0zhQGSN1gFbb334SCAvmpDik20ZWh0x_UxOsRTTOjicTscSipQjHBPB1Sstu8PxH3TcG-Dl6tQqyWWsl-sU7YZcvFC0tK_adXSU1q3UIMi9h64jW5nEXyD4_"/>
+<div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+<h3 class="text-white text-xl font-bold">Tools</h3>
+</div>
+</a>
+<a class="group relative rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1" href="#">
+<img alt="Close up of a modern light fixture" class="w-full h-48 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFp-dV5bBJyxy49-NZSpt-iQQ1r2KNBvdqP2AZtYALvL0PJEolsGyCIy7HMI8bpC3tlTR97EQh1tZGn1hz5UF7dg-PhjTx_ATQP4Fgk-AthBdsF42S0d449gS5D8IgvyOf434kskYxG0oLDRf5k8ekz425kv7cS_-SUVpFEpTukY1YNIj_p54eDCxW6_mAStKcsGgYwv3Hb0XQVIxiIJesJPZiE3z0P_KnwtfpvIJliuf-1WKPzUIQG4z40TiAYe4-t8tVmdkBT8_Q"/>
+<div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+<h3 class="text-white text-xl font-bold">Electrical</h3>
+</div>
+</a>
+</div>
+</section>
+<section class="mt-20">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold tracking-tight text-text-light dark:text-text-dark">Best Sellers</h2>
+<p class="mt-4 text-lg text-subtle-light dark:text-subtle-dark">Our most popular products, loved by customers.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-md overflow-hidden group flex flex-col hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+<div class="relative flex-shrink-0">
+<img alt="Power Drill" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC41XqAhrIpdB2go4D8TAggKotJeUdnKrZY1x3riAOMt3H1kPA3JdX-p96K1wl1-C8A-5wWc5zjm_xwIu-7qNkzXw2KGXpcTw0cZalCG3Vx4mxxi0lPubSeL7sikJjWMyXCNvBBClJAw5eocvhXPNnFWnn5d10hnQRqxUC2tI-yIJ8HHwsKQOyDDrqNOsyiKGJbOuS_P-y8DzU3QnnHW8KCSIKWJ1mPhdBF-bCg_3lYHL6G0emleI-pb1D4QYUHh2Z84QZj0boZo06P"/>
+<div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 m-3 rounded-full">BEST SELLER</div>
+</div>
+<div class="p-6 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark mb-2">Cordless Power Drill</h3>
+<p class="text-subtle-light dark:text-subtle-dark text-sm mb-4">High-performance drill for all your DIY needs. Lightweight with long-lasting battery.</p>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-3xl font-bold text-primary">€129.99</span>
+<button class="bg-primary text-white px-5 py-2.5 rounded-full flex items-center space-x-2 hover:bg-opacity-90 transition">
+<span class="material-icons text-xl">add_shopping_cart</span>
+<span class="text-sm">Add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-md overflow-hidden group flex flex-col hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+<div class="relative flex-shrink-0">
+<img alt="Premium Paint" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU7yDO-Qp03rg63dCm10HvmLtLUxMglMJRveyKjeMeL2YFhc0_qzbRw7Z25FN6nGldCMFfDfoN3reoO4dCQ7WA6Lf3TH_Zoi3kkeTuCK8loWvTGx6mM3Dq_b4Dh5XITXzbZH9M_K-AI2zjl17UmfFyePKn50KvTD3oDFE3pVlVjKRCT6Ks3ZXtGilrRYma2kTRvGhCeFMrpWGgdNBpJUoM5avL2y_CPXM2tRAJFb0QBuoTOoLL16CfCLdEv9KZvMFAE7QVCR1yQ8QI"/>
+<div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 m-3 rounded-full">BEST SELLER</div>
+</div>
+<div class="p-6 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark mb-2">Premium Interior Paint</h3>
+<p class="text-subtle-light dark:text-subtle-dark text-sm mb-4">Long-lasting and vibrant colors for your home. Easy to apply, quick-drying finish.</p>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-3xl font-bold text-primary">€45.50</span>
+<button class="bg-primary text-white px-5 py-2.5 rounded-full flex items-center space-x-2 hover:bg-opacity-90 transition">
+<span class="material-icons text-xl">add_shopping_cart</span>
+<span class="text-sm">Add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-md overflow-hidden group flex flex-col hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+<div class="relative flex-shrink-0">
+<img alt="Gardening Set" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoE3vuG26P_zfXxwt-F3xl39eXuhWgUKdQS2JfW_vfwb5oFD78cTMNPdVKAAqV1KFGMsVUoI-0ZyshbHc3CpqpkQoZSC1n4iA5kDu_FTPKsa16csE4imX_0lS7GOZMDycnzQ2dts5HZfWmNoPpS4MeCU36AVqozapFume2Q8UzPuNP-vuHPsn89PkdT4vaS6SHvTJctFFT8sExPx8Z-NLrY59WYE1UOUpHCyJyg8VaJwnXvdK6RreFH06n6H_uvPcrFMcIencDPj5M"/>
+<div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 m-3 rounded-full">BEST SELLER</div>
+</div>
+<div class="p-6 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark mb-2">Ergonomic Gardening Set</h3>
+<p class="text-subtle-light dark:text-subtle-dark text-sm mb-4">Includes trowel, transplanter, and cultivator. Comfortable grip for extended use.</p>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-3xl font-bold text-primary">€39.99</span>
+<button class="bg-primary text-white px-5 py-2.5 rounded-full flex items-center space-x-2 hover:bg-opacity-90 transition">
+<span class="material-icons text-xl">add_shopping_cart</span>
+<span class="text-sm">Add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl shadow-md overflow-hidden group flex flex-col hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+<div class="relative flex-shrink-0">
+<img alt="LED Bulbs" class="w-full h-64 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC41XqAhrIpdB2go4D8TAggKotJeUdnKrZY1x3riAOMt3H1kPA3JdX-p96K1wl1-C8A-5wWc5zjm_xwIu-7qNkzXw2KGXpcTw0cZalCG3Vx4mxxi0lPubSeL7sikJjWMyXCNvBBClJAw5eocvhXPNnFWnn5d10hnQRqxUC2tI-yIJ8HHwsKQOyDDrqNOsyiKGJbOuS_P-y8DzU3QnnHW8KCSIKWJ1mPhdBF-bCg_3lYHL6G0emleI-pb1D4QYUHh2Z84QZj0boZo06P"/>
+<div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 m-3 rounded-full">BEST SELLER</div>
+</div>
+<div class="p-6 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark mb-2">Energy-Efficient LED Bulbs</h3>
+<p class="text-subtle-light dark:text-subtle-dark text-sm mb-4">Pack of 4. Brighten your space and save money on energy bills. Long lifespan.</p>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-3xl font-bold text-primary">€19.95</span>
+<button class="bg-primary text-white px-5 py-2.5 rounded-full flex items-center space-x-2 hover:bg-opacity-90 transition">
+<span class="material-icons text-xl">add_shopping_cart</span>
+<span class="text-sm">Add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="mt-20 bg-card-light dark:bg-card-dark rounded-xl p-8 lg:p-12 shadow-lg">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold tracking-tight text-text-light dark:text-text-dark">We Deliver More Than Just Products</h2>
+<p class="mt-4 text-lg text-subtle-light dark:text-subtle-dark">Our range of services is designed to make your life easier.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">event</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Scheduled Deliveries</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">Get your items delivered at a time that suits you, directly to your door.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">local_shipping</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Free Delivery</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">On orders over €50 within our local area. Fast and reliable service.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">format_paint</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Paint Mixing</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">Custom paint colours to match your vision perfectly. Bring a sample or choose from our palette.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">vpn_key</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Key Cutting</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">Quick and accurate key cutting service while you shop. All common key types supported.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">outdoor_grill</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Barbecue Assembly</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">We'll assemble your new BBQ so you can start grilling right away. No more confusing instructions!</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">deck</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Garden Furniture Assembly</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">Let us handle the setup of your new outdoor furniture. Enjoy your garden sooner.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">electrical_services</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Electrical Appliance Installation</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">Safe and professional installation of your new appliances. Certified technicians for peace of mind.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">color_lens</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Colour Consultancy</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">Expert advice to help you choose the perfect colour scheme for your home or project.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 p-4 bg-background-light dark:bg-background-dark rounded-lg shadow-sm">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-icons text-3xl">local_mall</span>
+</div>
+<div>
+<h3 class="font-semibold text-lg text-text-light dark:text-text-dark">Carry to Car Service</h3>
+<p class="text-subtle-light dark:text-subtle-dark mt-1 text-sm">We'll help you carry your heavy purchases to your vehicle. No more struggling with bulky items.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebar = document.getElementById('sidebar');
+        const openSidebarBtn = document.getElementById('open-sidebar');
+        const closeSidebarBtn = document.getElementById('close-sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            sidebarOverlay.classList.remove('hidden');
+        }
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay.classList.add('hidden');
+        }
+        openSidebarBtn.addEventListener('click', openSidebar);
+        closeSidebarBtn.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+    });
+</script>
+
+</body></html>
